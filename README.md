@@ -1,5 +1,9 @@
 # agent-hud
 
+<p align="center">
+  <img src="docs/demo.gif" alt="agent-hud demo" width="480" />
+</p>
+
 A small floating desktop capsule that shows what your AI coding agents are
 doing. Each agent gets a badge that is idle, running or failed: by default
 Claude, Gemini, Codex and a **Local** slot for a local LLM server, plus any other
