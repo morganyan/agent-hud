@@ -448,6 +448,7 @@ def port_of(url):
     return int(url.rsplit(":", 1)[1])
 
 
+@linux_only
 def test_no_listener_means_no_systemctl_and_no_connection(monkeypatch):
     calls = fake_systemctl(monkeypatch, [[("loaded", "active")]])
     connections = record_connections(monkeypatch)

@@ -154,7 +154,8 @@ def test_run_records_child_and_preserves_exit_code(monkeypatch, capfd, code, sta
     command = [sys.executable, "-c", script, str(state_file), str(code)]
     task_option = ["--task", "fake review"] if code else []
     assert cli.main(["run", "--agent", "Codex", *task_option, "--", *command]) == code
-    assert capfd.readouterr().out == "child output\n"
+    # Windows writes text-mode output with CRLF line ends.
+    assert capfd.readouterr().out.replace("\r\n", "\n") == "child output\n"
     finished = state.read_agent("codex")
     assert finished["status"] == status
     assert finished["task"] == ("fake review" if code else " ".join(command))

@@ -1,4 +1,5 @@
 import importlib.util
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +19,9 @@ EMAIL = "fake.person" + "@" + "example.com"
 
 
 def git(repo, *args, email=NOREPLY):
+    # Keep the inherited environment (PATH, HOME): macOS's /usr/bin/git is a shim that needs it.
     environment = {
+        **os.environ,
         "GIT_AUTHOR_NAME": "Fake",
         "GIT_AUTHOR_EMAIL": email,
         "GIT_COMMITTER_NAME": "Fake",
@@ -123,6 +126,7 @@ def test_history_checks_author_names(repo, capsys):
         cwd=repo,
         check=True,
         env={
+            **os.environ,
             "GIT_AUTHOR_NAME": EMAIL,
             "GIT_AUTHOR_EMAIL": NOREPLY,
             "GIT_COMMITTER_NAME": "Fake",

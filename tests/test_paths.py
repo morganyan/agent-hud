@@ -105,5 +105,7 @@ def test_default_arguments_use_current_platform_environment_and_fake_home(tmp_pa
     assert paths.config_dir() == tmp_path / "AppData/Roaming/agent-hud"
     assert paths.cache_dir() == tmp_path / "AppData/Local/agent-hud"
     monkeypatch.setitem(paths.os.environ, "AGENT_HUD_CONFIG", "~/alternate.toml")
+    # "~" expands from HOME on POSIX and from USERPROFILE on Windows.
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     assert paths.config_path() == tmp_path / "alternate.toml"
