@@ -4,7 +4,7 @@ A small floating desktop capsule that shows what your AI coding agents are
 doing. Each agent gets a badge that is idle, running or failed: by default
 Claude, Gemini, Codex and a **Local** slot for a local LLM server, plus any other
 agent name you track. The default **Pixel Pets** theme uses an animated cat, fox,
-hamster and rabbit; the **Minimal** theme uses spinners and status dots. Drag the
+hamster and bunny; the **Minimal** theme uses spinners and status dots. Drag the
 capsule to move it, hover over a badge for task details, or right-click to switch
 themes, reload sprites, reset the badges or quit.
 
