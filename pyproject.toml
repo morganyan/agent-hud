@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-hud"
+version = "0.2.0"
+description = "A floating desktop status capsule for AI coding agents and local LLM servers"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "src/agent_hud/assets/pets/LICENSE-ASSETS.md"]
+requires-python = ">=3.11"
+dependencies = ["PyQt6"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/morganyan/agent-hud"
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+agent-hud = "agent_hud.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_hud = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
